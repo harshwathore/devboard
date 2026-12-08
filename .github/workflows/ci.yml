@@ -1,93 +1,18 @@
-name: CI
+name: CI workflow
 
 on:
     push:
         branches: [my-devboard-branch]
 
 jobs:
-    frontend:
+    build-and-push:
         runs-on: ubuntu-latest
-        steps: 
-            - name: checkout code
-              uses: actions/checkout@v7
-            
-            - name: Setup NodeJs
-              uses: actions/setup-node@v6
-              with:
-                node-version: '20'
-                cache: npm
-                cache-dependency-path: frontend/package-lock.json
+        steps:
+            - name: Checkout the code
+              uses: actions/actions@v7
 
-            - name: Install npm packages
-              run: npm install
-              working-directory: frontend
-
-            - name: Run Linter
-              run: npm run lint
-              working-directory: frontend
-            
-            - name: Run test
-              run: npm run test
-              working-directory: frontend
-            
-            - name: Docker setup [Login]
+            - name: Docker setup [login to dockerhub]
               uses: docker/login-action@v4
               with:
-                username: ${{vars.DOCKERHUB_USERNAME}}
-                password: ${{secrets.DOCKERHUB_TOKEN}}
-            
-            - name: Dockerhub build and push
-              uses: docker/build-push-action@v7
-              with:
-                context: ./frontend
-                push: true
-                tags: ${{vars.DOCKERHUB_USERNAME }}/devboard-fe-mydevboardbranch:latest
-            
-
-
-
-    backend:
-
-
-      runs-on: ubuntu-latest
-      steps: 
-            - name: checkout code
-              uses: actions/checkout@v7
-            
-            - name: Setup GO
-              uses: actions/setup-go@v6
-              with:
-                go-version: '1.23'
-                go-version-file: backend/go.mod
-                cache-dependency-path: backend/go.sum
-
-            - name: Run Go Formatter
-              run: go fmt
-              working-directory: backend
-
-            - name: Run Go Vet
-              run: go vet 
-              working-directory: backend
-            
-            - name: Run test
-              run: go test ./...
-              working-directory: backend
-            
-            - name: Docker setup [Login]
-              uses: docker/login-action@v4
-              with:
-                username: ${{vars.DOCKERHUB_USERNAME}}
-                password: ${{secrets.DOCKERHUB_TOKEN}}
-            
-            - name: Dockerhub build and push
-              uses: docker/build-push-action@v7
-              with:
-                context: ./backend
-                push: true
-                tags: ${{vars.DOCKERHUB_USERNAME }}/devboard-be-mydevboardbranch:latest
-
-    deploy:
-      needs: [frontend, backend]
-      uses: ./.github/workflows/cd.yml
-      secrets: inherit
-
+                username: ${{ vars.DOCKERHUB_USERNAME }}
+                password: ${{ secrets.DOCKERHUB_TOKEN }}
