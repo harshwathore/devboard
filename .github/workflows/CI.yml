@@ -27,7 +27,12 @@ jobs:
         run: npm run lint
         working-directory: frontend
 
-
+      - name: Docker build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/devboard-frontend:latest
 
     
 
