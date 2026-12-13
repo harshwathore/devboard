@@ -1,0 +1,32 @@
+name: This is my cd workflow
+
+
+on:
+  workflow_call:
+    workflows: ['This is CI workflow']
+    types:
+      - completed
+    branches:
+      - github-actions-branch
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Copy Example .env file
+        run: cp .env.example .env
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      
+      - name: Deploy with Docker Compose
+        run: |
+         docker compose pull 
+         docker compose up -d --build
