@@ -119,7 +119,7 @@ docker network rm devboard-net
 
 The backend finds the database using the name `postgres` (see `POSTGRES_URL`).
 The frontend finds the backend using the name `backend` (see
-`frontend/vite.config.js`). So those container **names must match**, and they
+`frontend/nginx.conf`). So those container **names must match**, and they
 only work because everything is on the same `devboard-net` network.
 
 That's a lot of typing, and you have to start them in the right order. This is
