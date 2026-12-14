@@ -1,0 +1,18 @@
+#Goal - To run the end to end CI/CD pipeline for devboard project using GitHub Actions.
+# The pipeline will build and push Docker images for frontend and backend, run tests, and deploy the application using Docker Compose.
+
+name: devsecops-ci
+
+on:
+  push:
+    branches:
+      - github-actions-branch
+
+jobs:
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
+  
+  secret-scanning:
+    uses: ./.github/workflows/secret-scanning.yml
+  
+  
