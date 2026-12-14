@@ -28,10 +28,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       
      - name: Run dependency scan for Go
-       run: go install golang.org/x/vuln/cmd/govulncheck@1.1.4 && govulncheck ./...
-
-     - name: Go valun check
-       run: govulncheck ./backend/..
+       run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
        working-directory: backend
       
      - name: Run dependency scan for Node
