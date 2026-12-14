@@ -5,8 +5,7 @@ name: devsecops-ci
 
 on:
   push:
-    branches:
-      - github-actions-branch
+    branches: [github-actions-branch]
 
 jobs:
   code-quality:
