@@ -1,0 +1,26 @@
+
+name: Docker Scans
+
+on:
+  workflow_call:
+
+jobs:
+  docker-file-lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dockerfile-path: ['backend/Dockerfile', 'frontend/Dockerfile']
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Dockerfile Lint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: ${{ matrix.dockerfile-path }}
+      
+      
+
+
+ 
