@@ -19,5 +19,6 @@ jobs:
 
   docker-check:
     uses: ./.github/workflows/docker-scans.yml
+    secrets: inherit
   
   
