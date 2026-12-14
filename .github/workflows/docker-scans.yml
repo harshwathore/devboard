@@ -9,7 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        dockerfile-path: ['backend/Dockerfile', 'frontend/Dockerfile']
+        include:
+          - dockerfile-path: backend/Dockerfile
+            build-context: backend
+            image-name: devboard-backend
+          - dockerfile-path: frontend/Dockerfile
+            build-context: frontend
+            image-name: devboard-frontend
 
     steps:
       - name: Checkout code
@@ -27,12 +33,12 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: docker build
-        run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/devboard:${{ matrix.dockerfile-path }} -f ${{ matrix.dockerfile-path }} .
+        run: docker build -t ${{ matrix.image-name }}:${{ github.sha }} -f ${{ matrix.dockerfile-path }} ${{ matrix.build-context }}
       
       - name: Run trivy vulnerability scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard:${{ matrix.dockerfile-path }}
+          image-ref: ${{ matrix.image-name }}:${{ github.sha }}
           format: 'table'
           exit-code: '1'
           severity: 'CRITICAL,HIGH,MEDIUM'
