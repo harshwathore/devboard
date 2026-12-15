@@ -27,6 +27,8 @@ jobs:
 
       
       - name: Deploy with Docker Compose
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
         run: |
-         docker compose pull 
-         docker compose up -d 
+          docker compose pull
+          docker compose up -d
