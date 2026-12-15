@@ -1,8 +1,7 @@
-name: This is CI workflow
+name: This is Docker Push
+
 on:
-  push:
-    branches:
-      - github-actions-branch
+  workflow_call
 
 
 jobs:
@@ -12,11 +11,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7    
 
-      
-      - name: Code-Quality
-        uses: ./.github/workflows/code-quality.yml  
 
-        
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
@@ -31,41 +26,6 @@ jobs:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
 
-    
-
-  
-  backend:
-
-  
-    runs-on: ubuntu-latest
-    needs: frontend
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-      
-      - name: setup go
-        uses: actions/setup-go@v6
-        with:
-          go-version: 1.27.5
-          cache-dependency-path: backend/go.sum
-
-      - name: Run go formatter
-        run: go fmt
-        working-directory: backend
-
-      - name: Run go vet
-        run: go vet
-        working-directory: backend
-
-      - name: Run go test
-        run: go test 
-        working-directory: backend
-
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Docker build and push
         uses: docker/build-push-action@v7
